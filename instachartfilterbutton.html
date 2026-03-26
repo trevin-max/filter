@@ -1,0 +1,220 @@
+<div style="min-height: 820px; background: rgba(0,0,0,0.45); display: flex; align-items: flex-start; justify-content: center; padding-top: 20px; border-radius: 8px;">
+
+<div style="background: #fff; border-radius: 12px; width: 560px; max-width: 100%; box-shadow: 0 8px 32px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow: hidden;">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 16px; border-bottom: 1px solid #f0f0f0;">
+    <span style="font-size: 16px; font-weight: 600; color: #1a1a1a;">Create New Client</span>
+    <button style="background: none; border: none; cursor: pointer; color: #999; font-size: 20px; line-height: 1; padding: 0;">×</button>
+  </div>
+
+  <div style="padding: 20px 24px; max-height: 720px; overflow-y: auto;">
+
+    <div style="margin-bottom: 18px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+        <label style="font-size: 13px; color: #555; font-weight: 500;">Facilities</label>
+        <div style="display: flex; align-items: center; gap: 8px;">
+
+          <div style="position: relative;" id="filterWrap">
+            <button id="filterBtn" onclick="toggleDD()" style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; font-size: 12px; color: #4a6cf7; border: 1px solid #d0d8ff; border-radius: 6px; background: #f0f3ff; cursor: pointer; font-weight: 500;">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M4 8h8M6 12h4" stroke="#4a6cf7" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Filter
+              <svg width="8" height="8" viewBox="0 0 10 10" id="chev" style="transition:transform 0.15s;"><path d="M2 3.5L5 6.5L8 3.5" stroke="#4a6cf7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            </button>
+
+            <div id="dd" style="display:none; position:absolute; top:calc(100% + 5px); right:0; background:#fff; border:1px solid #e8e8e8; border-radius:8px; padding:4px; min-width:160px; z-index:100; box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+              <p style="font-size:10px; color:#aaa; margin:4px 8px 5px; text-transform:uppercase; letter-spacing:0.06em;">Filter by</p>
+              <div onclick="pickFilter('state')" style="padding:7px 10px; font-size:13px; color:#333; border-radius:5px; cursor:pointer;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">State</div>
+              <div onclick="pickFilter('city')" style="padding:7px 10px; font-size:13px; color:#333; border-radius:5px; cursor:pointer;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">City</div>
+              <div onclick="pickFilter('npi')" style="padding:7px 10px; font-size:13px; color:#333; border-radius:5px; cursor:pointer;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">NPI Number</div>
+              <div onclick="pickFilter('emr')" style="padding:7px 10px; font-size:13px; color:#333; border-radius:5px; cursor:pointer;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">EMR</div>
+            </div>
+          </div>
+
+          <button style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; font-size: 12px; color: #555; border: 1px solid #e0e0e0; border-radius: 6px; background: #fafafa; cursor: pointer;">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#888" stroke-width="1.3"/><path d="M10.5 10.5l2 2" stroke="#888" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Search by Map
+          </button>
+        </div>
+      </div>
+
+      <div id="filterInputRow" style="display:none; align-items:center; gap:8px; margin-bottom:7px;">
+        <span id="filterLbl" style="font-size:12px; color:#777; min-width:80px;"></span>
+        <input id="filterVal" type="text" placeholder="" style="flex:1; padding:6px 10px; font-size:13px; border:1px solid #d0d0d0; border-radius:6px; outline:none;" onkeydown="if(event.key==='Enter')applyF()" />
+        <button onclick="applyF()" style="padding:6px 12px; font-size:12px; background:#4a6cf7; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:500;">Apply</button>
+        <button onclick="cancelF()" style="padding:6px 8px; font-size:12px; background:none; border:none; color:#999; cursor:pointer;">✕</button>
+      </div>
+
+      <div id="pills" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;"></div>
+
+      <input type="text" placeholder="Search Facility..." style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:14px; border:1px solid #e0e0e0; border-radius:8px; color:#333; outline:none; background:#fff;" />
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">First Name</label>
+        <input type="text" placeholder="Enter first name" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; outline:none;" />
+      </div>
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Last Name</label>
+        <input type="text" placeholder="Enter last name" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; outline:none;" />
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Email</label>
+        <input type="text" placeholder="Enter email" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; outline:none;" />
+      </div>
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Date of Birth</label>
+        <input type="text" placeholder="📅 Pick a day" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; outline:none;" />
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Quick Input Address</label>
+      <input type="text" placeholder="Ex: 1600 Pennsylvania Ave NW, Washington, DC 20500" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; outline:none;" />
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Street</label>
+        <input type="text" placeholder="Enter street" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; outline:none;" />
+      </div>
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">State</label>
+        <select style="width:100%; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; background:#fff; outline:none;">
+          <option value="" disabled selected>Select state</option>
+          <option>California</option><option>New York</option><option>Texas</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">City</label>
+        <select style="width:100%; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; background:#fff; outline:none;">
+          <option value="" disabled selected>Select city</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Zip</label>
+        <input type="text" placeholder="Enter zip" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; outline:none;" />
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Gender</label>
+        <select style="width:100%; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; background:#fff; outline:none;">
+          <option value="" disabled selected>Select gender</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Phone Number</label>
+        <input type="text" placeholder="Example: 201 555 0123" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; outline:none;" />
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Reference Number</label>
+        <input type="text" placeholder="Enter reference number" style="width:100%; box-sizing:border-box; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; outline:none;" />
+      </div>
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Project</label>
+        <select style="width:100%; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#aaa; background:#fff; outline:none;">
+          <option value="" disabled selected>Select project</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Preferred Language</label>
+        <select style="width:100%; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; background:#fff; outline:none;">
+          <option selected>English</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Client Status</label>
+        <select style="width:100%; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; background:#fff; outline:none;">
+          <option selected>Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <label style="font-size:12px; color:#555; display:block; margin-bottom:5px;">Assigned User</label>
+      <select style="width:100%; padding:9px 12px; font-size:13px; border:1px solid #e0e0e0; border-radius:7px; color:#333; background:#fff; outline:none;">
+        <option selected>Luis Samayoa (lsamayoa@forthepeople.c...)</option>
+      </select>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; padding-top:8px; border-top:1px solid #f0f0f0;">
+      <button style="padding:9px 20px; font-size:14px; border:1px solid #e0e0e0; border-radius:8px; background:#fff; color:#555; cursor:pointer;">Cancel</button>
+      <button style="padding:9px 20px; font-size:14px; border:none; border-radius:8px; background:#4a6cf7; color:#fff; cursor:pointer; font-weight:500;">Create Client</button>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const lblMap = {state:'State',city:'City',npi:'NPI Number',emr:'EMR'};
+const phMap = {state:'e.g. California',city:'e.g. Los Angeles',npi:'e.g. 1234567890',emr:'e.g. Epic, Cerner'};
+let filters = {}, cur = null;
+
+function toggleDD() {
+  const dd = document.getElementById('dd');
+  const chev = document.getElementById('chev');
+  const open = dd.style.display==='block';
+  dd.style.display = open?'none':'block';
+  chev.style.transform = open?'':'rotate(180deg)';
+}
+function pickFilter(t) {
+  cur = t;
+  document.getElementById('dd').style.display='none';
+  document.getElementById('chev').style.transform='';
+  document.getElementById('filterLbl').textContent = lblMap[t]+':';
+  const inp = document.getElementById('filterVal');
+  inp.placeholder = phMap[t];
+  inp.value = filters[t]||'';
+  document.getElementById('filterInputRow').style.display='flex';
+  inp.focus();
+}
+function applyF() {
+  const v = document.getElementById('filterVal').value.trim();
+  if(!v||!cur) return;
+  filters[cur]=v;
+  document.getElementById('filterInputRow').style.display='none';
+  document.getElementById('filterVal').value='';
+  cur=null;
+  renderPills();
+}
+function cancelF() {
+  document.getElementById('filterInputRow').style.display='none';
+  cur=null;
+}
+function removeF(t) {
+  delete filters[t];
+  renderPills();
+}
+function renderPills() {
+  const c = document.getElementById('pills');
+  c.innerHTML='';
+  Object.keys(filters).forEach(t=>{
+    const p=document.createElement('div');
+    p.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 10px;background:#eef0fe;border:1px solid #d0d8ff;border-radius:20px;font-size:12px;color:#4a6cf7;';
+    p.innerHTML='<span style="color:#888;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;">'+lblMap[t]+'</span><span style="color:#2d44c4;font-weight:500;">'+filters[t]+'</span><button onclick="removeF(\''+t+'\')" style="border:none;background:none;cursor:pointer;padding:0 0 0 2px;color:#8899ee;font-size:13px;line-height:1;">×</button>';
+    c.appendChild(p);
+  });
+}
+document.addEventListener('click',function(e){
+  const fw=document.getElementById('filterWrap');
+  if(fw&&!fw.contains(e.target)){
+    document.getElementById('dd').style.display='none';
+    document.getElementById('chev').style.transform='';
+  }
+});
+</script>
